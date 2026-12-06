@@ -2,16 +2,16 @@
 <html lang="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ssl.ee — SSL certificate checker</title>
-  <meta name="description" content="Check in one click whether a domain's SSL certificate is valid: expiry, issuer and covered hostnames. Free and without registration.">
+  <title>ssl.ee – SSL certificate checker (live)</title>
+  <meta name="description" content="Check the SSL certificate actually served by the server: expiry, issuer and covered hostnames. CT logs are shown as additional info and differences are highlighted in red.">
   <link rel="canonical" href="https://ssl.ee/en/">
   <link rel="alternate" hreflang="et" href="https://ssl.ee/">
   <link rel="alternate" hreflang="en" href="https://ssl.ee/en/">
   <link rel="alternate" hreflang="x-default" href="https://ssl.ee/">
   <meta name="theme-color" content="#04060c">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <meta property="og:title" content="ssl.ee — SSL certificate checker">
-  <meta property="og:description" content="Is your SSL certificate still valid? Enter a domain and get an answer within seconds.">
+  <meta property="og:title" content="ssl.ee – SSL certificate checker (live)">
+  <meta property="og:description" content="See which SSL certificate your server actually serves. CT logs are additional info and differences are highlighted in red.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ssl.ee/en/">
   <meta property="og:site_name" content="ssl.ee">
@@ -21,16 +21,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ssl.ee — SSL certificate checker">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ssl.ee — SSL certificate checker">
-  <meta name="twitter:description" content="Is your SSL certificate still valid? Enter a domain and get an answer within seconds.">
+  <meta name="twitter:title" content="ssl.ee – SSL certificate checker (live)">
+  <meta name="twitter:description" content="See which SSL certificate your server actually serves. CT logs are additional info.">
   <meta name="twitter:image" content="https://ssl.ee/og-image.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "ssl.ee — SSL certificate checker",
+    "name": "ssl.ee – SSL certificate checker (live)",
     "url": "https://ssl.ee/en/",
-    "description": "Check in one click whether a domain's SSL certificate is valid: expiry, issuer and covered hostnames.",
+    "description": "Check the SSL certificate actually served by the server. CT logs are shown as additional info and differences are highlighted in red.",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Any",
     "inLanguage": "en",
@@ -43,7 +43,7 @@
     try { if (localStorage.getItem('ssl-ee-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
   </script>
 </head>
-<body>
+<body data-mode="live">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="./" aria-label="ssl.ee - home">
@@ -53,7 +53,6 @@
         <span class="brand-name">ssl<em>.ee</em></span>
       </a>
       <div class="header-nav">
-        <a class="api-link" href="live.html">Live</a>
         <a class="api-link" href="api-docs.html" data-i18n="nav.api" data-i18n-aria-label="nav.apiAria" aria-label="API documentation">API</a>
         <a class="api-link" href="pem.html" data-i18n="nav.pem" data-i18n-aria-label="nav.pemAria" aria-label="PEM decoder">PEM</a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch between light and dark theme" title="Switch between light and dark theme" data-i18n-aria-label="nav.theme">
@@ -73,10 +72,10 @@
       <div class="container hero-inner">
         <p class="hero-badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.4-3.4 8.5-8 9-4.6-.5-8-4.6-8-9V7l8-4z"></path><path d="M9 12l2 2 4-4"></path></svg>
-          <span data-i18n="hero.badge">Free tool · data from Certificate Transparency logs</span>
+          <span data-i18n="hero.badge">Live check – data from the certificate actually served by the server</span>
         </p>
-        <h1 data-i18n-html="hero.title">Is your domain's <span class="grad">SSL certificate</span> still valid?</h1>
-        <p class="hero-sub" data-i18n="hero.subtitle">Enter a domain name and instantly see how long the certificate is valid, who issued it, and which hostnames it protects.</p>
+        <h1 data-i18n-html="hero.title">Which <span class="grad">SSL certificate</span> is your server actually serving?</h1>
+        <p class="hero-sub" data-i18n="hero.subtitle">This version checks the certificate actually served by the server. Certificate Transparency (CT) logs are shown as additional info, and any difference is highlighted with a red warning.</p>
 
         <form id="check-form" class="check-form" novalidate="">
           <span class="input-icon" aria-hidden="true">

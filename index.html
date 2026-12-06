@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ssl.ee — SSL-sertifikaadi kontrollija</title>
-  <meta name="description" content="Kontrolli ühe klikiga, kas domeeni SSL-sertifikaat on kehtiv: kehtivusaeg, väljaandja ja kaitstud domeenid. Tasuta ja ilma registreerimiseta.">
+  <title>ssl.ee – SSL-sertifikaadi kontrollija (live)</title>
+  <meta name="description" content="Kontrolli päriselt serveri poolt serveeritavat SSL-sertifikaati: kehtivusaeg, väljaandja, kaitstud domeenid. CT logid on lisainfona ja erinevus kuvatakse punase hoiatusega.">
   <link rel="canonical" href="https://ssl.ee/">
   <link rel="alternate" hreflang="et" href="https://ssl.ee/">
   <link rel="alternate" hreflang="en" href="https://ssl.ee/en/">
   <link rel="alternate" hreflang="x-default" href="https://ssl.ee/">
   <meta name="theme-color" content="#04060c">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta property="og:title" content="ssl.ee — SSL-sertifikaadi kontrollija">
-  <meta property="og:description" content="Kas sinu SSL-sertifikaat on veel kehtiv? Sisesta domeen ja saa vastus sekundiga.">
+  <meta property="og:title" content="ssl.ee – SSL-sertifikaadi kontrollija (live)">
+  <meta property="og:description" content="Vaata, millist SSL-sertifikaati sinu server päriselt teenindab. CT logid on lisainfona ja erinevus tuuakse punaselt välja.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ssl.ee/">
   <meta property="og:site_name" content="ssl.ee">
@@ -22,16 +22,16 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ssl.ee — SSL-sertifikaadi kontrollija">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ssl.ee — SSL-sertifikaadi kontrollija">
-  <meta name="twitter:description" content="Kas sinu SSL-sertifikaat on veel kehtiv? Sisesta domeen ja saa vastus sekundiga.">
+  <meta name="twitter:title" content="ssl.ee – SSL-sertifikaadi kontrollija (live)">
+  <meta name="twitter:description" content="Vaata, millist SSL-sertifikaati sinu server päriselt teenindab. CT logid on lisainfona.">
   <meta name="twitter:image" content="https://ssl.ee/og-image.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "ssl.ee — SSL-sertifikaadi kontrollija",
+    "name": "ssl.ee – SSL-sertifikaadi kontrollija (live)",
     "url": "https://ssl.ee/",
-    "description": "Kontrolli ühe klikiga, kas domeeni SSL-sertifikaat on kehtiv: kehtivusaeg, väljaandja ja kaitstud domeenid.",
+    "description": "Kontrolli päriselt serveri poolt serveeritavat SSL-sertifikaati. CT logid on lisainfona ja erinevus kuvatakse punase hoiatusega.",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Any",
     "inLanguage": "et",
@@ -44,7 +44,7 @@
     try { if (localStorage.getItem('ssl-ee-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
   </script>
 </head>
-<body>
+<body data-mode="live">
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="ssl.ee — avaleht">
@@ -54,7 +54,6 @@
         <span class="brand-name">ssl<em>.ee</em></span>
       </a>
       <div class="header-nav">
-        <a class="api-link" href="live.html">Live</a>
         <a class="api-link" href="api-docs.html" data-i18n="nav.api" data-i18n-aria-label="nav.apiAria">API</a>
         <a class="api-link" href="pem.html" data-i18n="nav.pem" data-i18n-aria-label="nav.pemAria">PEM</a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"
@@ -76,10 +75,10 @@
       <div class="container hero-inner">
         <p class="hero-badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.4-3.4 8.5-8 9-4.6-.5-8-4.6-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-          <span data-i18n="hero.badge">Tasuta tööriist · andmed Certificate Transparency logidest</span>
+          <span data-i18n="hero.badge">Live kontroll – andmed päriselt serveri serveeritud sertifikaadist</span>
         </p>
-        <h1 data-i18n-html="hero.title">Kas sinu domeeni <span class="grad">SSL-sertifikaat</span> on veel kehtiv?</h1>
-        <p class="hero-sub" data-i18n="hero.subtitle">Sisesta domeeninimi ja vaata ühe klikiga, kuni sertifikaat kehtib, kes selle välja andis ja milliseid aadresse see kaitseb.</p>
+        <h1 data-i18n-html="hero.title">Millist <span class="grad">SSL-sertifikaati</span> sinu server päriselt teenindab?</h1>
+        <p class="hero-sub" data-i18n="hero.subtitle">See versioon kontrollib päriselt serveri poolt serveeritavat sertifikaati. Certificate Transparency (CT) logisid näidatakse lisainfona ja kui need erinevad, kuvatakse punane hoiatus.</p>
 
         <form id="check-form" class="check-form" novalidate>
           <span class="input-icon" aria-hidden="true">

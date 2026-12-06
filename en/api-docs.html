@@ -146,11 +146,10 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td><span class="method">GET</span> <code>/pem?d=&lt;domain&gt;</code></td><td><code>text/plain</code></td><td data-et="Ühe (hetkel aktiivse) lehesertifikaadi PEM" data-en="PEM of the single (currently active) leaf certificate">PEM of the single (currently active) leaf certificate</td></tr>
-          <tr><td><span class="method">GET</span> <code>/chain?d=&lt;domain&gt;</code></td><td><code>text/plain</code></td><td data-et="Täielik ahel: leht → vahepealsed → juur" data-en="Full chain: leaf → intermediates → root">Full chain: leaf → intermediates → root</td></tr>
+          <tr><td><span class="method">GET</span> <code>/pem?d=&lt;domain&gt;</code></td><td><code>text/plain</code></td><td data-et="Serveri päriselt serveeritud lehesertifikaadi PEM (live)" data-en="PEM of the leaf certificate actually served by the server (live)">PEM of the single (currently active) leaf certificate</td></tr>
+          <tr><td><span class="method">GET</span> <code>/chain?d=&lt;domain&gt;</code></td><td><code>text/plain</code></td><td data-et="Täielik serveri serveeritud ahel: leht → vahepealsed → juur" data-en="Full served chain: leaf → intermediates → root">Full chain: leaf → intermediates → root</td></tr>
           <tr><td><span class="method">GET</span> <code>/history?d=&lt;domain&gt;</code></td><td><code>application/json</code></td><td data-et="Väljaandmise ajalugu crt.sh-st (CORS-sõbralik)" data-en="Issuance history from crt.sh (CORS-friendly)">Issuance history from crt.sh (CORS-friendly)</td></tr>
-          <tr><td><span class="method">GET</span> <code>/?d=&lt;domain&gt;</code></td><td><code>application/json</code></td><td data-et="Mõlemad PEM-id koos metainfoga" data-en="Both PEMs with metadata">Both PEMs with metadata</td></tr>
-          <tr><td><span class="method">GET</span> <code>/</code></td><td><code>application/json</code></td><td data-et="Endpointide nimekiri (dokumentatsioon)" data-en="Endpoint listing (documentation)">Endpoint listing (documentation)</td></tr>
+<tr><td><span class="method">GET</span> <code>/</code></td><td><code>application/json</code></td><td data-et="Endpointide nimekiri (dokumentatsioon)" data-en="Endpoint listing (documentation)">Endpoint listing (documentation)</td></tr>
           <tr><td><span class="method">GET</span> <code>/health</code></td><td><code>application/json</code></td><td data-et="Lihtne tervisekontroll" data-en="Simple health check">Simple health check</td></tr>
         </tbody>
       </table>
@@ -183,11 +182,6 @@
       <div class="code-card">
         <div class="code-label" data-et="Väljaandmise ajalugu" data-en="Issuance history">Issuance history</div>
         <pre><code><span class="cmd">curl</span> "https://ssl.ee/api/history?d=wikipedia.org" | jq '.count, .rows[0]'</code></pre>
-      </div>
-
-      <div class="code-card">
-        <div class="code-label" data-et="Kõik korraga (JSON)" data-en="Everything at once (JSON)">Everything at once (JSON)</div>
-        <pre><code><span class="cmd">curl</span> "https://ssl.ee/api/?d=wikipedia.org" | jq '{certificate, chainCount}'</code></pre>
       </div>
     </section>
 
