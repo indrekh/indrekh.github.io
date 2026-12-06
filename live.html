@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ssl.ee — SSL-sertifikaadi kontrollija</title>
-  <meta name="description" content="Kontrolli ühe klikiga, kas domeeni SSL-sertifikaat on kehtiv: kehtivusaeg, väljaandja ja kaitstud domeenid. Tasuta ja ilma registreerimiseta.">
+  <title>ssl.ee – Serveri SSL-sertifikaadi kontroll (live)</title>
+  <meta name="description" content="Kontrolli päriselt serveri poolt serveeritavat SSL-sertifikaati: kehtivusaeg, väljaandja, kaitstud domeenid. CT logid on lisainfona ja erinevus kuvatakse punase hoiatusega.">
   <link rel="canonical" href="https://ssl.ee/live.html">
   <link rel="alternate" hreflang="et" href="https://ssl.ee/live.html">
   <link rel="alternate" hreflang="en" href="https://ssl.ee/en/live.html">
@@ -76,10 +76,10 @@
       <div class="container hero-inner">
         <p class="hero-badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 4.4-3.4 8.5-8 9-4.6-.5-8-4.6-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-          <span data-i18n="hero.badge">Tasuta tööriist · andmed Certificate Transparency logidest</span>
+          <span data-i18n="hero.badge">Live kontroll – andmed päriselt serveri serveeritud sertifikaadist</span>
         </p>
         <h1>Millist <span class="grad">SSL-sertifikaati</span> sinu server pÃ¤riselt teenindab?</h1>
-        <p class="hero-sub" data-i18n="hero.subtitle">Sisesta domeeninimi ja vaata ühe klikiga, kuni sertifikaat kehtib, kes selle välja andis ja milliseid aadresse see kaitseb.</p>
+        <p class="hero-sub" data-i18n="hero.subtitle">See versioon kontrollib päriselt serveri poolt serveeritavat sertifikaati. Certificate Transparency (CT) logisid näidatakse lisainfona ja kui need erinevad, kuvatakse punane hoiatus.</p>
 
         <form id="check-form" class="check-form" novalidate>
           <span class="input-icon" aria-hidden="true">
