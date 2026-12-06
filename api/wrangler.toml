@@ -1,0 +1,13 @@
+name = "ssl-ee-api"
+main = "worker.js"
+compatibility_date = "2026-11-18"
+
+# TÄHTIS: ilma selle reata ei juuruta Worker SSL.EE/api/* peale,
+# vaid ainult aadressile https://ssl-ee-api.<sinu-konto>.workers.dev
+# ja https://ssl.ee/api/health annab staatilise majutuse 301/404.
+# Eemalda kommentaar, asenda tsoon oma Cloudflare kontoga ja juuruta uuesti:
+#   wrangler deploy
+route = { pattern = "ssl.ee/api/*", zone_name = "ssl.ee" }
+
+# Alternatiiv zone_id'ga (kui zone_name ei tööta):
+# route = { pattern = "ssl.ee/api/*", zone_id = "sinu_zone_id" }

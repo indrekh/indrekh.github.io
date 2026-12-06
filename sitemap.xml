@@ -109,4 +109,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ssl.ee/en/artiklid/caa-and-dnssec.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ssl.ee/artiklid/caa-ja-dnssec.html"/>
   </url>
+  <url>
+    <loc>https://ssl.ee/live.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="et" href="https://ssl.ee/live.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssl.ee/en/live.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssl.ee/live.html"/>
+  </url>
+  <url>
+    <loc>https://ssl.ee/en/live.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="et" href="https://ssl.ee/live.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ssl.ee/en/live.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ssl.ee/live.html"/>
+  </url>
 </urlset>

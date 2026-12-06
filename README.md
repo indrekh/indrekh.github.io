@@ -10,6 +10,8 @@ milliseid aadresse see kaitseb.
 | -------------- | ---------------------------------------------- |
 | `index.html`   | Eestikeelne avaleht (`/`)                      |
 | `en/index.html`| Ingliskeelne avaleht (`/en/`)                  |
+| `live.html`    | ET live-versioon: kontrollib serveri päriselt serveeritavat sertifikaati, CT logid lisainfona |
+| `en/live.html` | EN live-versioon (sama loogika)                |
 | `styles.css`   | Tume/hele visuaal (rohelsed/sinised aktsendid)|
 | `app.js`       | Kontrollimise loogika, i18n, ajalugu          |
 | `api-docs.html`| API dokumentatsioon (ET)                       |

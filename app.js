@@ -26,6 +26,7 @@
   const CHAIN_API = 'https://tools.trustico.com/api/chain/analyze-url';
   const DNS_API = 'https://cloudflare-dns.com/dns-query';
   const API_BASE = 'https://ssl.ee/api';
+  const MODE = (document.body && document.body.dataset.mode) === 'live' ? 'live' : 'ct';
   const SSLLABS_URL = 'https://www.ssllabs.com/ssltest/analyze.html?d=';
 
   /* ---------- i18n ---------- */
@@ -156,6 +157,29 @@
       'chaincheck.ctFp': 'CT logi: {fp}',
       'chaincheck.chainFp': 'Serveri ahel: {fp}',
       'chaincheck.note': 'Soovitus: kui server teenindab teist sertifikaati, kontrolli serveri või CDN-i konfiguratsiooni.',
+    'live.hero.badge': 'Live kontroll â€“ andmed pÃ¤riselt serveri serveeritud sertifikaadist',
+    'live.hero.title': 'Millist <span class="grad">SSL-sertifikaati</span> sinu server pÃ¤riselt teenindab?',
+    'live.hero.subtitle': 'See versioon kontrollib pÃ¤riselt serveri poolt serveeritavat sertifikaati. Certificate Transparency (CT) logisid nÃ¤idatakse lisainfona ja kui need erinevad, kuvatakse punane hoiatus.',
+    'live.scan.served': 'KÃ¼sin serveri pÃ¤riselt serveeritavat sertifikaati.',
+    'live.scan.ct': 'KÃ¼sin lisainfoks CT logide andmeid.',
+    'live.source.note': 'Andmed: serveri pÃ¤riselt serveeritud sertifikaat ({source}) Â· CT logid on lisainfo',
+    'live.chaincheck.title': 'Serveri sertifikaat vs CT logid',
+    'live.chaincheck.ok': 'Serveri serveeritav sertifikaat Ã¼htib CT logi lehega.',
+    'live.chaincheck.mismatch': 'TÃ¤helepanu: CT logi leht erineb serveri pÃ¤riselt serveeritavast sertifikaadist.',
+    'live.chaincheck.noFp': 'VÃµrdlus ei ole vÃµimalik â€” sÃ¶rmejÃ¤lg puudub.',
+    'live.chaincheck.unknown': 'VÃµrdlus ei Ãµnnestunud â€” CT logi andmeid ei saadud kÃ¤tte.',
+    'live.chaincheck.servedFp': 'Serveri sertifikaat: {fp}',
+    'live.chaincheck.ctFp': 'CT logi: {fp}',
+    'live.chaincheck.note': 'Serveri pÃ¤riselt serveeritav sertifikaat on esmane. CT logi erinevus vÃµib tÃ¤hendada hiljutist uuendust, CDN-i erinevat konfiguratsiooni vÃµi ootamatut sertifikaati.',
+    'live.ct.title': 'CT logid (lisainfo)',
+    'live.ct.none': 'CT logidest ei leitud selle domeeni kohta kirjet.',
+    'live.ct.noneD': 'CT logi kirjet ei leitud või seda ei saanud laadida. See ei takista serveri serveeritud sertifikaadi kontrolli.',
+    'live.ct.found': 'CT logis leitud sertifikaat (allikas: {source})',
+    'live.ct.foundD': 'CT logi kirje on lisainfona. Esmane tulemus põhineb serveri päriselt serveeritud sertifikaadil.',
+    'live.ct.issuer': 'VÃ¤ljaandja: {name}',
+    'live.error.servedNotFound': 'Serveri pÃ¤riselt serveeritavat sertifikaati ei Ãµnnestunud hankida domeenile {host}. Kontrolli, kas domeen on kÃ¤ttesaadav ja teenindab HTTPS-i.',
+    'live.f.chainMismatch': 'CT logi ja serveri sertifikaat erinevad',
+    'live.f.chainMismatchD': 'Serveri pÃ¤riselt serveeritav sertifikaat erineb CT logides nÃ¤htavast lehest. See vÃµib olla normaalne pÃ¤rast vÃ¤rsket uuendust, kuid kontrolli, et server teenindaks Ãµiget sertifikaati.',
       'chainTree.title': 'Sertifikaadiahela puu',
       'chainTree.leaf': 'Leht',
       'chainTree.intermediate': 'Vahepealne CA',
@@ -433,6 +457,29 @@
       'chaincheck.ctFp': 'CT log: {fp}',
       'chaincheck.chainFp': 'Served chain: {fp}',
       'chaincheck.note': 'If the server serves a different certificate, check the server or CDN configuration.',
+    'live.hero.badge': 'Live check â€“ data from the certificate actually served by the server',
+    'live.hero.title': 'Which <span class="grad">SSL certificate</span> is your server actually serving?',
+    'live.hero.subtitle': 'This version checks the certificate actually served by the server. Certificate Transparency (CT) logs are shown as additional info, and any difference is highlighted with a red warning.',
+    'live.scan.served': 'Fetching the certificate actually served by the server.',
+    'live.scan.ct': 'Fetching Certificate Transparency logs as additional info.',
+    'live.source.note': 'Data: certificate actually served by the server ({source}) Â· CT logs are additional info',
+    'live.chaincheck.title': 'Served certificate vs CT logs',
+    'live.chaincheck.ok': 'The certificate served by the server matches the CT log leaf.',
+    'live.chaincheck.mismatch': 'Attention: the CT log leaf differs from the certificate actually served by the server.',
+    'live.chaincheck.noFp': 'Comparison is not possible â€” a fingerprint is missing.',
+    'live.chaincheck.unknown': 'Comparison failed â€” CT log data was unavailable.',
+    'live.chaincheck.servedFp': 'Served certificate: {fp}',
+    'live.chaincheck.ctFp': 'CT log: {fp}',
+    'live.chaincheck.note': 'The certificate actually served by the server is primary. A CT difference can mean a recent renewal, a different CDN configuration, or an unexpected certificate.',
+    'live.ct.title': 'CT logs (additional info)',
+    'live.ct.none': 'No certificate was found for this domain in CT logs.',
+    'live.ct.noneD': 'No CT log entry was found or it could not be loaded. This does not prevent checking the certificate served by the server.',
+    'live.ct.found': 'Certificate found in CT logs (source: {source})',
+    'live.ct.foundD': 'The CT log entry is shown as additional info. The primary result is based on the certificate actually served by the server.',
+    'live.ct.issuer': 'Issuer: {name}',
+    'live.error.servedNotFound': 'Could not retrieve the certificate actually served by {host}. Check that the domain is reachable and serves HTTPS.',
+    'live.f.chainMismatch': 'CT log and served certificate differ',
+    'live.f.chainMismatchD': 'The certificate actually served by the server differs from the leaf seen in CT logs. This can be normal after a fresh renewal, but verify the server is serving the intended certificate.',
       'chainTree.title': 'Certificate chain tree',
       'chainTree.leaf': 'Leaf',
       'chainTree.intermediate': 'Intermediate CA',
@@ -666,8 +713,13 @@
   }
 
   function t(key, vars) {
-    let s = (I18N[lang] && I18N[lang][key]) != null ? I18N[lang][key] : (I18N.et[key] != null ? I18N.et[key] : key);
-    if (vars) for (const k of Object.keys(vars)) s = s.split('{' + k + '}').join(String(vars[k]));
+    let k = key;
+    if (MODE === 'live') {
+      const lk = 'live.' + key;
+      if ((I18N[lang] && I18N[lang][lk] != null) || (I18N.et && I18N.et[lk] != null)) k = lk;
+    }
+    let s = (I18N[lang] && I18N[lang][k]) != null ? I18N[lang][k] : (I18N.et[k] != null ? I18N.et[k] : k);
+    if (vars) for (const kk of Object.keys(vars)) s = s.split('{' + kk + '}').join(String(vars[kk]));
     return s;
   }
 
@@ -811,6 +863,52 @@
     while (i < bytes.length && bytes[i] === 0) i++;
     if (i >= bytes.length) return 0;
     return (bytes.length - i - 1) * 8 + (32 - Math.clz32(bytes[i]));
+  }
+
+  function parseSansFromCert(b64) {
+    const bytes = base64ToBytes(b64);
+    if (!bytes) return [];
+    // OID 2.5.29.17 = subjectAltName (06 03 55 1D 11)
+    const needle = [0x06, 0x03, 0x55, 0x1d, 0x11];
+    outer: for (let i = 0; i <= bytes.length - needle.length; i++) {
+      for (let j = 0; j < needle.length; j++) if (bytes[i + j] !== needle[j]) continue outer;
+      let pos = i + needle.length;
+      const readTlv = () => {
+        if (pos + 2 > bytes.length) return null;
+        const tag = bytes[pos++];
+        let len = bytes[pos++];
+        if (len & 0x80) {
+          const n = len & 0x7f;
+          if (!n || n > 4 || pos + n > bytes.length) return null;
+          len = 0;
+          for (let k = 0; k < n; k++) len = (len << 8) | bytes[pos++];
+        }
+        if (len < 0 || pos + len > bytes.length) return null;
+        const value = bytes.subarray(pos, pos + len);
+        pos += len;
+        return { tag, value };
+      };
+      let tlv = readTlv();
+      if (tlv && tlv.tag === 0x01) tlv = readTlv(); // critical BOOLEAN
+      if (!tlv || tlv.tag !== 0x04) continue; // extension value OCTET STRING
+      const seq = derReader(tlv.value).readTLV();
+      if (!seq || seq.tag !== 0x30) continue;
+      const names = [];
+      const gr = derReader(seq.value);
+      let gn;
+      while ((gn = gr.readTLV())) {
+        if (gn.tag === 0x82) { // dNSName
+          let s = '';
+          for (const b of gn.value) s += String.fromCharCode(b);
+          s = s.trim().toLowerCase();
+          if (s) names.push(s);
+        } else if (gn.tag === 0x87 && gn.value.length === 4) { // iPAddress (IPv4)
+          names.push(Array.from(gn.value).join('.'));
+        }
+      }
+      if (names.length) return [...new Set(names)];
+    }
+    return [];
   }
 
   function parseX509(b64) {
@@ -1209,7 +1307,13 @@
     if (wild) push('f.wildcardInfo', 'info', { pattern: wild });
 
     // 8) Certificate Transparency
-    if (source) push('f.ctOk', 'pass', { source });
+    if (data.servedPrimary) {
+      // Served cert is primary; CT is additional info
+      if (data.ctCert && data.ctSource) push('live.ct.found', 'info', { source: data.ctSource });
+      else if (data.ctSource === null && data.chainCheck && data.chainCheck.kind === 'unknown') push('live.ct.none', 'info', {});
+    } else {
+      if (source) push('f.ctOk', 'pass', { source });
+    }
 
     // 9) Serveri saadetud ahel
     if (Array.isArray(data.chainTree) && data.chainTree.length) {
@@ -1222,15 +1326,17 @@
         Number.isFinite(n.notAfter) && n.notAfter - now <= CONFIG.warnDays * 864e5);
       if (expiring.length) {
         push('f.chainExpiryWarn', 'warn', {
-          name: expiring[0].subject || '–',
+          name: expiring[0].subject || '-',
           date: fmtDate(expiring[0].notAfter),
         });
       }
     }
 
-    // 10) CT-logi ja serveri lehe erinevus (nõuandev, mitte tingimata viga)
-    if (data.chainCheck && data.chainCheck.kind === 'mismatch') push('f.chainCheckInfo', 'info', {});
-
+    // 10) CT-logi ja serveri lehe erinevus
+    if (data.chainCheck && data.chainCheck.kind === 'mismatch') {
+      if (data.servedPrimary) push('live.f.chainMismatch', 'fail', {});
+      else push('f.chainCheckInfo', 'info', {});
+    }
     // 11) CAA ja DNSSEC
     if (data.dns) {
       if (Array.isArray(data.dns.caa) && data.dns.caa.length) push('f.caaOk', 'pass', { n: data.dns.caa.length });
@@ -1373,7 +1479,7 @@
     }
 
     // Allikaviide + välised lingid
-    els.sourceNote.textContent = t('source.note', { source });
+    els.sourceNote.textContent = t(data.servedPrimary ? 'live.source.note' : 'source.note', { source });
     els.linkSsllabs.href = SSLLABS_URL + encodeURIComponent(host);
     els.linkSsllabs.textContent = t('links.ssllabs');
     els.linkCrtsh.href = CRTSH_API + '?q=' + encodeURIComponent(host);
@@ -1977,12 +2083,39 @@
     return m ? base64ToBytes(m[1].replace(/\s+/g, '')) : null;
   }
 
+  function pemToB64(pem) {
+    const m = String(pem).match(/-----BEGIN CERTIFICATE-----([\s\S]*?)-----END CERTIFICATE-----/);
+    return m ? m[1].replace(/\s+/g, '') : null;
+  }
+
   async function sha256Hex(bytes) {
     if (!bytes || !globalThis.crypto || !crypto.subtle) return null;
     try {
       const buf = await crypto.subtle.digest('SHA-256', bytes);
       return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
     } catch { return null; }
+  }
+
+  async function certFromPem(pem, node) {
+    const b64 = pemToB64(pem);
+    if (!b64) return null;
+    const x = parseX509(b64) || {};
+    const sans = parseSansFromCert(b64);
+    const fp = (node && node.fp) ? normalizeFp(node.fp) : await sha256Hex(pemToDer(pem));
+    const issuer = (x.issuerDn && parseCn(x.issuerDn)) || (node && node.issuer) || null;
+    const subject = (x.subjectDn && parseCn(x.subjectDn)) || (node && node.subject) || null;
+    const dnsNames = sans.length ? sans : (subject ? [String(subject).toLowerCase()] : []);
+    return {
+      notBefore: node && Number.isFinite(node.notBefore) ? node.notBefore : NaN,
+      notAfter: node && Number.isFinite(node.notAfter) ? node.notAfter : NaN,
+      dnsNames,
+      issuer,
+      revoked: false,
+      sha256: fp || null,
+      pemData: b64,
+      certType: null,
+      _served: true,
+    };
   }
 
   async function compareChain(cert, host) {
@@ -2003,12 +2136,18 @@
     els.chainCheck.className = 'chain-check kind-' + res.kind;
     els.chainCheckIcon.innerHTML = res.kind === 'mismatch' ? ICON_WARN
       : (res.kind === 'ok' ? ICON_CHECK : ICON_INFO);
-    els.chainCheckTitle.textContent = t('chaincheck.title');
-    els.chainCheckText.textContent = t('chaincheck.' + res.kind) +
-      (res.kind === 'mismatch' ? ' ' + t('chaincheck.note') : '');
+    const prefix = res.live ? 'live.chaincheck' : 'chaincheck';
+    els.chainCheckTitle.textContent = t(prefix + '.title');
+    els.chainCheckText.textContent = t(prefix + '.' + res.kind) +
+      (res.kind === 'mismatch' ? ' ' + t(prefix + '.note') : '');
     if (res.ct && res.chain) {
-      els.chainCheckCt.textContent = t('chaincheck.ctFp', { fp: res.ct });
-      els.chainCheckChain.textContent = t('chaincheck.chainFp', { fp: res.chain });
+      if (res.live) {
+        els.chainCheckCt.textContent = t('live.chaincheck.servedFp', { fp: res.chain });
+        els.chainCheckChain.textContent = t('live.chaincheck.ctFp', { fp: res.ct });
+      } else {
+        els.chainCheckCt.textContent = t('chaincheck.ctFp', { fp: res.ct });
+        els.chainCheckChain.textContent = t('chaincheck.chainFp', { fp: res.chain });
+      }
       els.chainCheckFps.hidden = false;
     } else {
       els.chainCheckFps.hidden = true;
@@ -2020,6 +2159,7 @@
     if (data.chainCheck !== undefined) { paintChainCheck(data.chainCheck); return; }
     els.chainCheck.hidden = true;
     if (!CONFIG.chain || !host) return;
+    if (data.servedPrimary) return; // live mode computes this explicitly
     compareChain(cert, host).then((res) => {
       if (!lastRender || lastRender.type !== 'result' || lastRender.data.host !== host) return;
       data.chainCheck = res;
@@ -2476,13 +2616,94 @@
     sansExpanded = false;
     els.btn.disabled = true;
 
+    if (MODE === 'live') {
+      showScan(host, t('live.scan.served'));
+      const [chain, ctLoaded] = await Promise.all([
+        loadChainData(host),
+        loadDomain(host, { stale })
+      ]);
+      if (stale()) { els.btn.disabled = false; return; }
+
+      const servedPem = chain && chain.pems && chain.pems[0] ? chain.pems[0] : null;
+      if (!servedPem) {
+        renderError({ type: 'servedNotFound', host });
+        els.btn.disabled = false;
+        return;
+      }
+
+      const servedCert = await certFromPem(servedPem, chain.nodes && chain.nodes[0]);
+      if (!servedCert || !Number.isFinite(servedCert.notAfter)) {
+        renderError({ type: 'servedNotFound', host });
+        els.btn.disabled = false;
+        return;
+      }
+
+      // CT logid lisainfona
+      let ctCert = null;
+      let ctSource = null;
+      if (ctLoaded && ctLoaded.entries && ctLoaded.entries.length) {
+        const picked = pickCert(ctLoaded.entries);
+        if (picked && picked.cert) { ctCert = picked.cert; ctSource = ctLoaded.source; }
+      }
+
+      const now = Date.now();
+      const data = {
+        host,
+        cert: servedCert,
+        hasActive: Number.isFinite(servedCert.notBefore) && servedCert.notBefore <= now && servedCert.notAfter > now,
+        source: 'live server (TLS)',
+        obs: null,
+        timeline: null,
+        ctCert,
+        ctSource,
+        servedPrimary: true,
+      };
+      renderResult(data);
+      addHistory(host, statusOf(data.cert, data.hasActive), daysLeftOf(data.cert));
+
+      // CT vs served vÃµrdlus (punane mÃ¤rguanne kui erinevad)
+      if (ctCert && ctCert.sha256 && servedCert.sha256) {
+        const ctFp = normalizeFp(ctCert.sha256);
+        const servedFp = normalizeFp(servedCert.sha256);
+        data.chainCheck = { kind: ctFp === servedFp ? 'ok' : 'mismatch', ct: ctFp, chain: servedFp, live: true };
+      } else if (!ctCert) {
+        data.chainCheck = { kind: 'unknown', live: true };
+      } else {
+        data.chainCheck = { kind: 'noFp', live: true };
+      }
+      paintChainCheck(data.chainCheck);
+      renderFindings(data);
+
+      // Observatory (ei blokeeri)
+      fetchObservatory(host).then((d) => {
+        if (stale()) return;
+        data.obs = d;
+        if (lastRender && lastRender.type === 'result' && lastRender.data.host === host) {
+          fillObservatory(d);
+          renderFindings(data);
+        }
+      });
+
+      // Timeline CT logidest (lisainfo)
+      if (ctLoaded && ctLoaded.crtshPromise) {
+        ctLoaded.crtshPromise.then((crt) => {
+          if (stale() || !crt || !crt.ok) return;
+          data.timeline = buildTimeline(crt.rows);
+          if (lastRender && lastRender.type === 'result' && lastRender.data.host === host) renderTimeline(data.timeline);
+        });
+      }
+
+      els.btn.disabled = false;
+      return;
+    }
+
     showScan(host, t('scan.ct'));
 
     const loaded = await loadDomain(host, { stale, onFallback: () => showScan(host, t('scan.fallback')) });
     if (stale() || !loaded) { els.btn.disabled = false; return; }
     const { entries, source, anySuccess, crtshPromise } = loaded;
 
-    // HTTP turvapäiste skoor (ei blokeeri põhitulemust)
+    // HTTP turvapÃ¤iste skoor (ei blokeeri pÃµhitulemust)
     const obsPromise = fetchObservatory(host);
 
     if (!anySuccess) {
@@ -2514,7 +2735,6 @@
     }
     els.btn.disabled = false;
   }
-
   /* ---------- Apex + www kõrvuti ---------- */
 
   async function runCompare(rawInput) {
